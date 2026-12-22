@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Projects by Rohit Saurya Patala: a research intelligence system, a clinical operations assistant with cited answers, and a causal study of NBA back-to-back games and injury risk.">
+<title>Rohit Patala projects</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+/* Layout: each project is problem, result, a system drawing (what was built), then ruled rows pairing each decision
+   with its reason. One accent, an auditor's green.
+   Light: warm notepad white. Dark: a mid gray, not near-black (his choice, Dec 22).
+   Dark secondary text is lighter than a usual dark-theme grey, since grey on mid gray reads weak. */
+:root {
+  --paper: #FAF7F0;
+  --ink: #1C1A17;
+  --muted: #625D55;
+  --rule: #DDD6C8;
+  --wash: #F0ECE2;
+  --tick: #0C7A4D;
+  --font-claim: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #313338; --ink: #E3E5E8; --muted: #C4C8CE; --rule: #474A52; --wash: #2B2D31; --tick: #5BD49B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #313338; --ink: #E3E5E8; --muted: #C4C8CE; --rule: #474A52; --wash: #2B2D31; --tick: #5BD49B;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding-block: 56px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+a { color: var(--ink); text-decoration-color: var(--tick); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--tick); outline-offset: 3px; }
+
+/* masthead */
+.mast { display: flex; flex-direction: column; gap: 14px; }
+.mast h1 {
+  margin: 0;
+  font-family: var(--font-claim);
+  font-weight: 500;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.stand { margin: 0; max-width: 60ch; font-size: 1.125rem; }
+.creds { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; font-size: 0.9375rem; color: var(--muted); }
+.reach { margin: 4px 0 0; display: flex; flex-direction: column; gap: 6px; font-size: 0.9375rem; }
+.reach div { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; align-items: baseline; }
+.reach dt { font-family: var(--font-data); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.reach dd { margin: 0; }
+.reach dd span { color: var(--muted); margin-left: 6px; }
+.contact { display: flex; flex-wrap: wrap; gap: 8px 24px; font-family: var(--font-data); font-size: 0.875rem; }
+.contact .addr { color: var(--muted); user-select: all; }
+
+/* project */
+.project { display: flex; flex-direction: column; gap: 24px; }
+.phead { display: flex; flex-direction: column; gap: 8px; border-top: 2px solid var(--ink); padding-top: 18px; }
+.phead h2 {
+  margin: 0;
+  font-family: var(--font-claim);
+  font-weight: 500;
+  font-size: clamp(1.625rem, 4vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.meta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--font-data); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.lede { margin: 6px 0 0; max-width: 68ch; }
+
+/* drawing sheet */
+.sheet { margin: 0; display: flex; flex-direction: column; gap: 16px; }
+.scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--wash); padding: 14px; }
+.dw { display: block; width: 100%; min-width: 820px; height: auto; }
+.dw rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.dw rect.dash { stroke-dasharray: 5 3; }
+.dw .w { fill: none; stroke: var(--ink); stroke-width: 1; }
+.dw .ahp { fill: var(--ink); stroke: none; }
+.dw .t { font: 500 12.5px var(--font-body); fill: var(--ink); }
+.dw .s { font: 400 10.5px var(--font-body); fill: var(--muted); }
+.dw .c circle { fill: var(--tick); stroke: var(--paper); stroke-width: 1.5; }
+.dw .c text { font: 500 10.5px var(--font-data); fill: var(--paper); }
+.dw .tb rect { fill: var(--paper); stroke: var(--ink); }
+.dw .tb line { stroke: var(--ink); stroke-width: 1; }
+.dw .tbn { font: 600 10.5px var(--font-body); letter-spacing: 0.08em; fill: var(--ink); }
+.dw .tbs { font: 400 9.5px var(--font-data); letter-spacing: 0.06em; fill: var(--muted); }
+
+.key { margin: 0; padding: 0; list-style: none; counter-reset: k; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px 32px; font-size: 0.9375rem; }
+.key li { counter-increment: k; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
+.key li::before {
+  content: counter(k);
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--tick); color: var(--paper);
+  font: 500 0.6875rem/20px var(--font-data);
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* result */
+.result { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: baseline; border-left: 3px solid var(--tick); padding: 2px 0 2px 16px; }
+.result .tag { font-family: var(--font-data); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tick); }
+.result p { margin: 0; max-width: 62ch; font-family: var(--font-claim); font-size: 1.3125rem; line-height: 1.35; }
+
+/* decisions */
+.ledger ul { margin: 0; padding: 0; list-style: none; }
+.lhead, .row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; }
+.lhead { font-family: var(--font-data); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-bottom: 8px; border-bottom: 1px solid var(--ink); }
+.row { padding: 14px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.claim { margin: 0; font-family: var(--font-claim); font-size: 1.1875rem; line-height: 1.35; }
+.why { margin: 0; max-width: 62ch; }
+
+/* limits, work */
+.limits { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; color: var(--muted); }
+.limits .gl { width: 18px; height: 18px; margin-top: 3px; fill: none; stroke: var(--muted); stroke-width: 1.75; stroke-linejoin: round; }
+.limits p { margin: 0; max-width: 72ch; }
+.limits b { font-weight: 600; color: var(--ink); }
+.work { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.work span { font-family: var(--font-data); font-size: 0.75rem; border: 1px solid var(--rule); padding: 3px 9px; }
+
+/* exhibit */
+.exhibit { background: var(--wash); border-left: 3px solid var(--tick); padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+.xlabel { font-family: var(--font-data); font-size: 0.6875rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.exhibit p { margin: 0; font-family: var(--font-data); font-size: 0.8125rem; line-height: 1.7; overflow-wrap: anywhere; }
+.exhibit mark { background: none; color: var(--tick); }
+
+footer { font-family: var(--font-data); font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
+
+@media (max-width: 720px) {
+  .wrap { padding-block: 32px 48px; gap: 44px; }
+  .lhead { display: none; }
+  .row { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
+  .result { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .result p { font-size: 1.1875rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <h1>Rohit Saurya Patala</h1>
+    <p class="stand">This portfolio is the closest thing to what working with me looks like. Each project lays out the calls I made and my reasons.</p>
+    <ul class="creds">
+      <li>MS, Business Analytics, The University of Texas at Dallas</li>
+      <li>BBA, Operations and Information Management, University of Massachusetts Amherst</li>
+    </ul>
+    <dl class="reach">
+      <div><dt>Inquiries</dt><dd><a href="https://www.linkedin.com/in/rsaurya">LinkedIn message</a> <span>I use LinkedIn for messages only.</span></dd></div>
+      <div><dt>Code</dt><dd><a href="https://github.com/rsaurya">github.com/rsaurya</a></dd></div>
+    </dl>
+  </header>
+
+  <article class="project" id="research-intelligence">
+  <header class="phead">
+    <h2>Research intelligence system</h2>
+    <div class="meta"><span>Advanced Databases capstone, UT Dallas</span><span>December 2026</span><span>Individual project</span></div>
+    <p class="lede">A university research office wants to know which departments are winning less grant funding than last year, and what reviewers said about why. This is one application that answers both, from the operational records through to a plain-English question box.</p>
+  </header>
+  <div class="result"><span class="tag">Result</span><p>Tested against a funding decline built into the data, the system named all five falling departments, with figures that match the warehouse.</p></div>
+  <figure class="sheet">
+    <div class="scroll"><svg class="dw" viewBox="0 0 1000 258" role="img" aria-label="Data flow: MySQL, MongoDB and two public files pass through a checked pipeline into a PostgreSQL star schema, which feeds question to SQL, document search and analytics in one app."><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0,0.8 L7,4 L0,7.2 Z"/></marker></defs>
+<rect x="14" y="14" width="170" height="46"/>
+<text class="t" x="24" y="34">MySQL</text>
+<text class="s" x="24" y="49">8 tables, triggers, views</text>
+<rect x="14" y="74" width="170" height="46"/>
+<text class="t" x="24" y="94">MongoDB</text>
+<text class="s" x="24" y="109">review documents</text>
+<rect x="14" y="134" width="170" height="46"/>
+<text class="t" x="24" y="154">Two public files</text>
+<text class="s" x="24" y="169">rankings, award benchmarks</text>
+<path class="w" d="M184,37 H208 V97 H232" marker-end="url(#ah)"/>
+<path class="w" d="M184,97 H232" marker-end="url(#ah)"/>
+<path class="w" d="M184,157 H208 V97 H232" marker-end="url(#ah)"/>
+<rect x="234" y="66" width="170" height="62"/>
+<text class="t" x="244" y="87">Extract, check, load</text>
+<text class="s" x="244" y="102">12 quality checks</text>
+<text class="s" x="244" y="115">then only changed rows</text>
+<path class="w" d="M404,97 H452" marker-end="url(#ah)"/>
+<rect x="454" y="66" width="170" height="62"/>
+<text class="t" x="464" y="94">PostgreSQL star schema</text>
+<text class="s" x="464" y="109">views, 11 business queries</text>
+<path class="w" d="M624,97 H648 V37 H672" marker-end="url(#ah)"/>
+<path class="w" d="M624,97 H672" marker-end="url(#ah)"/>
+<path class="w" d="M624,97 H648 V157 H672" marker-end="url(#ah)"/>
+<rect x="674" y="14" width="180" height="46"/>
+<text class="t" x="684" y="34">Question to SQL</text>
+<text class="s" x="684" y="49">local model, read-only role</text>
+<rect x="674" y="74" width="180" height="46"/>
+<text class="t" x="684" y="94">Document search</text>
+<text class="s" x="684" y="109">answers cite passages</text>
+<rect x="674" y="134" width="180" height="46"/>
+<text class="t" x="684" y="154">Analytics and two models</text>
+<text class="s" x="684" y="169">KPIs, charts, baselines</text>
+<path class="w" d="M854,37 H878 V97 H902" marker-end="url(#ah)"/>
+<path class="w" d="M854,97 H902" marker-end="url(#ah)"/>
+<path class="w" d="M854,157 H878 V97 H902" marker-end="url(#ah)"/>
+<rect x="904" y="66" width="82" height="62"/>
+<text class="t" x="914" y="94">App</text>
+<text class="s" x="914" y="109">Streamlit</text>
+<g class="c"><circle cx="14" cy="14" r="9.5"/><text x="14" y="17.5" text-anchor="middle">1</text></g>
+<g class="c"><circle cx="234" cy="66" r="9.5"/><text x="234" y="69.5" text-anchor="middle">2</text></g>
+<g class="c"><circle cx="454" cy="66" r="9.5"/><text x="454" y="69.5" text-anchor="middle">3</text></g>
+<g class="c"><circle cx="674" cy="14" r="9.5"/><text x="674" y="17.5" text-anchor="middle">4</text></g>
+<g class="c"><circle cx="674" cy="74" r="9.5"/><text x="674" y="77.5" text-anchor="middle">5</text></g>
+<g class="tb"><rect x="686" y="200" width="300" height="44"/><line x1="686" y1="222" x2="986" y2="222"/><line x1="836" y1="222" x2="836" y2="244"/><text class="tbn" x="696" y="215">RESEARCH INTELLIGENCE SYSTEM</text><text class="tbs" x="696" y="237">DATA FLOW</text><text class="tbs" x="846" y="237">SHEET 1 OF 3</text></g>
+</svg></div>
+    <ol class="key"><li>Operational data: eight MySQL tables with procedures, triggers and views, review documents in MongoDB, and two real public files.</li>
+<li>A pipeline with written quality rules. After the first load it moves only what changed.</li>
+<li>A PostgreSQL star schema, with views and business queries on top.</li>
+<li>A plain-English question becomes SQL, written by a model running on the laptop and run under a read-only role.</li>
+<li>A document search that answers from review text and cites the passages it used.</li></ol>
+  </figure>
+  <div class="ledger"><div class="lhead" aria-hidden="true"><span>Decision</span><span>Because</span></div><ul>
+<li class="row"><p class="claim">Use synthetic records, with a known decline built in.</p><p class="why">The project is about the system, not about a real university. Building the decline into the data gives the system a right answer to find, so it can be judged on whether it finds and explains it.</p></li>
+<li class="row"><p class="claim">Code works out the numbers. The model only writes around them.</p><p class="why">A language model will state a wrong figure with confidence. Every figure in the management summary is computed and checked by code, and the model's own suggestions are labelled as hypotheses.</p></li>
+<li class="row"><p class="claim">The model's SQL is checked, then run under a role that cannot write.</p><p class="why">A check can miss something. The read-only role means the database itself refuses a change, even if a bad query gets through.</p></li>
+<li class="row"><p class="claim">Treat the prediction model as a yardstick, not a forecast.</p><p class="why">It predicted awards no better than quoting each sponsor's past award rate. It was still useful for asking how many awards a department's proposals would have won on past form, and comparing that with what happened.</p></li>
+<li class="row"><p class="claim">Keep a set of questions the model never saw during tuning.</p><p class="why">Accuracy measured on the questions you tuned with flatters the system. The unseen set gives the figure a user would actually meet.</p></li>
+</ul></div>
+  
+  <div class="limits"><svg class="gl" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5 L15.5 9 L9 15.5 L2.5 9 Z"/></svg><p><b>Limits.</b> On the unseen questions the model wrote correct SQL for 3 of 6, against 9 of 10 on the tuning set. The review documents are generated from templates, so the document search has not been tried on real review writing.</p></div>
+  <div class="work" aria-label="Work covered"><span>Requirements and design document</span><span>Data model</span><span>Pipeline and data quality rules</span><span>Access control</span><span>Model evaluation</span><span>Test report</span></div>
+</article>
+
+  <article class="project" id="clinical-assistant">
+  <header class="phead">
+    <h2>Clinical operations assistant</h2>
+    <div class="meta"><span>Advanced Databases, UT Dallas</span><span>November 2026</span><span>Individual project</span></div>
+    <p class="lede">Hospital staff need answers that sit across several systems: is this ventilator cleared, what does its filter cost, what is the protocol if a log exposes patient details. This assistant answers from four systems at once, and each staff member only gets what their role is allowed to see.</p>
+  </header>
+  <div class="result"><span class="tag">Result</span><p>In the final run it answered a three-part question across three systems with a source on every fact, and declined a question its knowledge base did not cover.</p></div>
+  <figure class="sheet">
+    <div class="scroll"><svg class="dw" viewBox="0 0 1000 266" role="img" aria-label="Two lanes. Indexing: four sources are redacted, chunked and indexed in PostgreSQL. Answering: a question is split into parts, searched under a role filter, the ranked lists merged, and answered with sources."><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0,0.8 L7,4 L0,7.2 Z"/></marker></defs>
+<rect x="14" y="14" width="150" height="32"/>
+<text class="t" x="24" y="34">PDF procedures</text>
+<rect x="14" y="54" width="150" height="32"/>
+<text class="t" x="24" y="74">Excel formulary</text>
+<rect x="14" y="94" width="150" height="32"/>
+<text class="t" x="24" y="114">MySQL equipment</text>
+<rect x="14" y="134" width="150" height="32"/>
+<text class="t" x="24" y="154">MongoDB advisories</text>
+<path class="w" d="M164,30 H178 V90 H192" marker-end="url(#ah)"/>
+<path class="w" d="M164,70 H178 V90 H192" marker-end="url(#ah)"/>
+<path class="w" d="M164,110 H178 V90 H192" marker-end="url(#ah)"/>
+<path class="w" d="M164,150 H178 V90 H192" marker-end="url(#ah)"/>
+<rect x="194" y="59" width="170" height="62"/>
+<text class="t" x="204" y="80">Redact identifiers</text>
+<text class="s" x="204" y="95">before embedding</text>
+<text class="s" x="204" y="108">or storage</text>
+<path class="w" d="M364,90 H412" marker-end="url(#ah)"/>
+<rect x="414" y="59" width="170" height="62"/>
+<text class="t" x="424" y="87">Chunk, embed, index</text>
+<text class="s" x="424" y="102">PostgreSQL + pgvector</text>
+<path class="w" d="M499,121 V204" marker-end="url(#ah)"/>
+<rect x="14" y="206" width="150" height="46"/>
+<text class="t" x="24" y="226">Question</text>
+<text class="s" x="24" y="241">with the staff role</text>
+<path class="w" d="M164,229 H192" marker-end="url(#ah)"/>
+<rect x="194" y="206" width="170" height="46"/>
+<text class="t" x="204" y="226">Split into parts</text>
+<text class="s" x="204" y="241">if it asks several things</text>
+<path class="w" d="M364,229 H412" marker-end="url(#ah)"/>
+<rect x="414" y="206" width="170" height="46" class="dash"/>
+<text class="t" x="424" y="226">Role filter, then search</text>
+<text class="s" x="424" y="241">meaning and keyword</text>
+<path class="w" d="M584,229 H632" marker-end="url(#ah)"/>
+<rect x="634" y="206" width="150" height="46"/>
+<text class="t" x="644" y="226">Merge ranked lists</text>
+<text class="s" x="644" y="241">across every part</text>
+<path class="w" d="M784,229 H818" marker-end="url(#ah)"/>
+<rect x="820" y="206" width="166" height="46"/>
+<text class="t" x="830" y="226">Answer with sources</text>
+<text class="s" x="830" y="241">or say it is not covered</text>
+<g class="c"><circle cx="14" cy="14" r="9.5"/><text x="14" y="17.5" text-anchor="middle">1</text></g>
+<g class="c"><circle cx="194" cy="59" r="9.5"/><text x="194" y="62.5" text-anchor="middle">2</text></g>
+<g class="c"><circle cx="414" cy="206" r="9.5"/><text x="414" y="209.5" text-anchor="middle">3</text></g>
+<g class="c"><circle cx="194" cy="206" r="9.5"/><text x="194" y="209.5" text-anchor="middle">4</text></g>
+<g class="c"><circle cx="820" cy="206" r="9.5"/><text x="820" y="209.5" text-anchor="middle">5</text></g>
+<g class="tb"><rect x="686" y="14" width="300" height="44"/><line x1="686" y1="36" x2="986" y2="36"/><line x1="836" y1="36" x2="836" y2="58"/><text class="tbn" x="696" y="29">CLINICAL OPERATIONS ASSISTANT</text><text class="tbs" x="696" y="51">INDEX AND ANSWER</text><text class="tbs" x="846" y="51">SHEET 2 OF 3</text></g>
+</svg></div>
+    <ol class="key"><li>Four source systems feed one searchable store.</li>
+<li>Patient identifiers are removed before any text is embedded or stored.</li>
+<li>The role filter runs inside the search, before ranking.</li>
+<li>A question that asks several things is split, each part is searched, and the ranked lists are merged.</li>
+<li>Every fact in an answer carries its source, or the assistant says the knowledge base does not cover it.</li></ol>
+  </figure>
+  <div class="ledger"><div class="lhead" aria-hidden="true"><span>Decision</span><span>Because</span></div><ul>
+<li class="row"><p class="claim">Put the role filter inside the search, not after it.</p><p class="why">If a restricted record is never retrieved, no wording of the question can get it out of the model. A request with an unknown role gets an error, not unfiltered results.</p></li>
+<li class="row"><p class="claim">Remove patient identifiers from the whole document before cutting it into pieces.</p><p class="why">Cut first and an identifier can be split across two pieces, where the pattern that looks for it no longer matches.</p></li>
+<li class="row"><p class="claim">Split a question that asks several things, and search each part.</p><p class="why">Found by failing. One search for a three-part question returned only ventilator records and never reached the privacy protocol.</p></li>
+<li class="row"><p class="claim">An answer with no sources counts as a failed answer.</p><p class="why">Found by tightening the checks. Three answers were correct but cited nothing, so nobody reading them could confirm it. An uncited answer is now sent back once, then marked as insufficient.</p></li>
+<li class="row"><p class="claim">An incident report may not be cited as a policy.</p><p class="why">The model had quoted the log of one incident as if it were the hospital's protocol. An incident describes what happened once, not what staff are required to do.</p></li>
+</ul></div>
+  <div class="exhibit">
+    <div class="xlabel">From the final run's answer</div>
+    <p>The replacement HEPA filter cost is $48.75 <mark>[Source 5 | Excel | SUP-HEPA-V800]</mark>. The HIPAA reporting protocol states that if a telemetry log exposes patient identifiers, the staff member must stop further distribution immediately, notify the Privacy Officer within 1 hour, and file an incident report in the Compliance Portal within 24 hours <mark>[Source 6 | MongoDB | HIPAA-ADV-12]</mark>.</p>
+  </div>
+  <div class="limits"><svg class="gl" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5 L15.5 9 L9 15.5 L2.5 9 Z"/></svg><p><b>Limits.</b> The data is fictional and small, 29 documents in all, so this has not been tried at the scale of a real hospital. It was built on a course starter package.</p></div>
+  <div class="work" aria-label="Work covered"><span>Data integration</span><span>Privacy controls</span><span>Role-based access</span><span>Search design</span><span>Evaluation</span></div>
+</article>
+
+  <article class="project" id="nba-back-to-backs">
+  <header class="phead">
+    <h2>Back-to-back games and NBA injury risk</h2>
+    <div class="meta"><span>Applied Econometrics, UT Dallas</span><span>May 2026</span><span>Group project</span></div>
+    <p class="lede">The NBA has cut back-to-back games and teams now rest healthy players, both on the belief that a compressed schedule causes injuries. This study puts a causal estimate behind that belief, using 21 seasons of player-level data. It was submitted as a group project. The data, the analysis and the report are my work.</p>
+  </header>
+  <div class="result"><span class="tag">Result</span><p>Each additional back-to-back pair in a season raises a player's injury count by 0.010, a 21% higher annual injury rate than the sample mean (p = 0.001). Resting players showed no detectable protective effect in aggregate.</p></div>
+  <figure class="sheet">
+    <div class="scroll"><svg class="dw" viewBox="0 0 1000 260" role="img" aria-label="Study design: game logs, injury records and disclosed rest form a player-season panel, with undisclosed rest detected from the game logs; two-way fixed effects estimate the effect of back-to-back pairs on injury count, severity and load management."><defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahp" d="M0,0.8 L7,4 L0,7.2 Z"/></marker></defs>
+<rect x="14" y="14" width="180" height="46"/>
+<text class="t" x="24" y="34">Game logs</text>
+<text class="s" x="24" y="49">Basketball Reference</text>
+<rect x="14" y="74" width="180" height="46"/>
+<text class="t" x="24" y="94">Injury records</text>
+<text class="s" x="24" y="109">ProSports Transactions</text>
+<rect x="14" y="134" width="180" height="46"/>
+<text class="t" x="24" y="154">Disclosed rest</text>
+<text class="s" x="24" y="169">Spotrac</text>
+<path class="w" d="M194,37 H218 V97 H242" marker-end="url(#ah)"/>
+<path class="w" d="M194,97 H242" marker-end="url(#ah)"/>
+<path class="w" d="M194,157 H218 V97 H242" marker-end="url(#ah)"/>
+<rect x="244" y="66" width="176" height="62"/>
+<text class="t" x="254" y="87">Player-season panel</text>
+<text class="s" x="254" y="102">291,268 player-games</text>
+<text class="s" x="254" y="115">1,397 players, 21 seasons</text>
+<path class="w" d="M332,188 V130" marker-end="url(#ah)"/>
+<rect x="244" y="190" width="176" height="56"/>
+<text class="t" x="254" y="208">Undisclosed rest</text>
+<text class="s" x="254" y="223">six detection rules</text>
+<text class="s" x="254" y="236">run on the game logs</text>
+<path class="w" d="M420,97 H468" marker-end="url(#ah)"/>
+<rect x="470" y="66" width="180" height="62"/>
+<text class="t" x="480" y="87">Two-way fixed effects</text>
+<text class="s" x="480" y="102">player and season</text>
+<text class="s" x="480" y="115">wild cluster bootstrap</text>
+<path class="w" d="M650,97 H674 V37 H698" marker-end="url(#ah)"/>
+<path class="w" d="M650,97 H698" marker-end="url(#ah)"/>
+<path class="w" d="M650,97 H674 V157 H698" marker-end="url(#ah)"/>
+<rect x="700" y="14" width="190" height="46"/>
+<text class="t" x="710" y="34">Injury count</text>
+<text class="s" x="710" y="49">+0.010 per pair, p = 0.001</text>
+<rect x="700" y="74" width="190" height="46"/>
+<text class="t" x="710" y="94">Severity index, 0 to 8</text>
+<text class="s" x="710" y="109">+0.017 points, p = 0.002</text>
+<rect x="700" y="134" width="190" height="46"/>
+<text class="t" x="710" y="154">Load management</text>
+<text class="s" x="710" y="169">no detectable effect</text>
+<g class="c"><circle cx="244" cy="66" r="9.5"/><text x="244" y="69.5" text-anchor="middle">1</text></g>
+<g class="c"><circle cx="244" cy="190" r="9.5"/><text x="244" y="193.5" text-anchor="middle">2</text></g>
+<g class="c"><circle cx="470" cy="66" r="9.5"/><text x="470" y="69.5" text-anchor="middle">3</text></g>
+<g class="c"><circle cx="700" cy="74" r="9.5"/><text x="700" y="77.5" text-anchor="middle">4</text></g>
+<g class="tb"><rect x="686" y="202" width="300" height="44"/><line x1="686" y1="224" x2="986" y2="224"/><line x1="836" y1="224" x2="836" y2="246"/><text class="tbn" x="696" y="217">BACK-TO-BACKS AND INJURY RISK</text><text class="tbs" x="696" y="239">STUDY DESIGN</text><text class="tbs" x="846" y="239">SHEET 3 OF 3</text></g>
+</svg></div>
+    <ol class="key"><li>A player-season panel built from public game logs, with injury records cross-checked against the dates players returned.</li>
+<li>Rest that teams did not announce, detected from the game logs by six rules.</li>
+<li>Two-way fixed effects, with p-values from a wild cluster bootstrap.</li>
+<li>A severity index built for the study, from recoverable soft tissue (0) to an Achilles rupture (8).</li></ol>
+  </figure>
+  <div class="ledger"><div class="lhead" aria-hidden="true"><span>Decision</span><span>Because</span></div><ul>
+<li class="row"><p class="claim">Study the schedule, not the decision to rest a player.</p><p class="why">Teams rest the players they already think are at risk, so rest and injury cannot be cleanly separated. The league sets the schedule months ahead with no regard to player health. A review of the proposal pointed me this way.</p></li>
+<li class="row"><p class="claim">Count the rest that teams do not announce.</p><p class="why">Undisclosed rest turned out to be 42% of all load management. A study that uses only announced rest is looking at a selected 58%.</p></li>
+<li class="row"><p class="claim">Weigh injuries by how serious they are.</p><p class="why">A count treats a sprained ankle and a torn Achilles as the same event. The index lets the study ask about career-altering injuries.</p></li>
+<li class="row"><p class="claim">Do not rely on standard p-values with only 30 teams.</p><p class="why">The schedule varies by team, and 30 teams is too few for the usual method to be trusted. Every model uses a wild cluster bootstrap.</p></li>
+<li class="row"><p class="claim">Keep the null result in the paper.</p><p class="why">Finding no protective effect from load management is itself information about how well it works in aggregate, and the paper says so.</p></li>
+</ul></div>
+  
+  <div class="limits"><svg class="gl" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5 L15.5 9 L9 15.5 L2.5 9 Z"/></svg><p><b>Limits.</b> Two formal attempts to test the schedule assumption ran into theoretical objections, so it rests on how the league builds schedules. With 30 teams, borderline estimates are suggestive, not definitive.</p></div>
+  <div class="work" aria-label="Work covered"><span>Data collection</span><span>Panel construction</span><span>Measurement design</span><span>Causal modelling</span><span>Reporting</span></div>
+</article>
+
+  <footer>Updated December 2026.</footer>
+</div>
+</body>
+</html>
