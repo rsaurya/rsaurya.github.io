@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Projects by Rohit Saurya Patala: a research intelligence system, a clinical operations assistant with cited answers, and a causal study of NBA back-to-back games and injury risk.">
-<title>Rohit Patala projects</title>
+<title>Rohit Saurya Patala - Portfolio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <style>
 /* Layout: each project is problem, result, a system drawing (what was built), then ruled rows pairing each decision
@@ -145,6 +145,11 @@ a:focus-visible { outline: 2px solid var(--tick); outline-offset: 3px; }
 .exhibit p { margin: 0; font-family: var(--font-data); font-size: 0.8125rem; line-height: 1.7; overflow-wrap: anywhere; }
 .exhibit mark { background: none; color: var(--tick); }
 
+/* coming soon */
+.soon { margin: 0; padding: 0; list-style: none; }
+.soon li { display: grid; grid-template-columns: 168px minmax(0, 1fr); column-gap: 32px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.soon .st { font-family: var(--font-data); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
 footer { font-family: var(--font-data); font-size: 0.75rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 16px; }
 
 @media (max-width: 720px) {
@@ -153,6 +158,7 @@ footer { font-family: var(--font-data); font-size: 0.75rem; color: var(--muted);
   .row { grid-template-columns: minmax(0, 1fr); row-gap: 6px; }
   .result { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .result p { font-size: 1.1875rem; }
+  .soon li { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
 }
 </style>
 </head>
@@ -390,6 +396,14 @@ footer { font-family: var(--font-data); font-size: 0.75rem; color: var(--muted);
   <div class="limits"><svg class="gl" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2.5 L15.5 9 L9 15.5 L2.5 9 Z"/></svg><p><b>Limits.</b> Two formal attempts to test the schedule assumption ran into theoretical objections, so it rests on how the league builds schedules. With 30 teams, borderline estimates are suggestive, not definitive.</p></div>
   <div class="work" aria-label="Work covered"><span>Data collection</span><span>Panel construction</span><span>Measurement design</span><span>Causal modelling</span><span>Reporting</span></div>
 </article>
+
+  <section class="project" aria-labelledby="soon-h">
+    <div class="phead"><h2 id="soon-h">Coming soon</h2></div>
+    <ul class="soon">
+      <li><span class="st">Being built</span><p class="claim">An A/B test, with findings to follow.</p></li>
+      <li><span class="st">Concept stage</span><p class="claim">An interactive novel. A playable demo is planned as the proof of concept.</p></li>
+    </ul>
+  </section>
 
   <footer>Updated December 2026.</footer>
 </div>
